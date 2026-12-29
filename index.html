@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>你的恋爱人格？趣味测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:linear-gradient(160deg,#1a1a2e,#16213e 60%,#0f3460);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{max-width:440px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:32px 26px;backdrop-filter:blur(8px)}
+h1{font-size:28px;margin:0 0 8px;text-align:center}.sub{text-align:center;opacity:.75;margin-bottom:26px}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#e94560,#f5a623);width:0;transition:.3s}
+.q{font-size:20px;font-weight:700;margin-bottom:18px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:15px 16px;margin:10px 0;font-size:16px;cursor:pointer}
+.opt:active{background:#e94560}
+.start{display:block;width:100%;background:linear-gradient(90deg,#e94560,#f5a623);color:#fff;border:0;border-radius:99px;padding:16px;font-size:18px;font-weight:700;cursor:pointer}
+.res{text-align:center}.emoji{font-size:76px}.type{font-size:30px;font-weight:800;margin:10px 0}
+.desc{line-height:1.8;opacity:.92;text-align:left;background:rgba(255,255,255,.08);border-radius:16px;padding:18px;margin:18px 0}
+.tip{font-size:13px;opacity:.6;text-align:center;margin-top:14px}
+</style></head><body><div class="card" id="app"></div>
+<script>
+const Q=[
+["喜欢一个人，你会？",[["主动出击，天天找他","hunter"],["默默关注，等他发现","waiter"],["嘴上说不要，心里想要","tsundere"],["先做朋友，慢慢来","friend"]]],
+["吵架了，你通常？",[["先低头，哄好再说","gentle"],["冷战，看谁先忍不住","tsundere"],["讲道理，分对错","friend"],["发朋友圈内涵","hunter"]]],
+["理想约会是？",[["浪漫餐厅+夜景","romantic"],["宅家看电影吃外卖","gentle"],["一起运动旅行","friend"],["他安排什么都行","waiter"]]],
+["对象回消息慢，你会？",[["连发三条问在干嘛","hunter"],["胡思乱想一整天","romantic"],["无所谓，我也忙","friend"],["表面不在乎，心里记账","tsundere"]]],
+["纪念日你希望？",[["惊喜礼物+仪式感","romantic"],["一起吃顿好的","gentle"],["转账最实在","friend"],["记住就行，不用大办","waiter"]]],
+["看到对象和异性聊天，你？",[["直接问清楚","hunter"],["吃醋但不说","tsundere"],["相信他，没事","gentle"],["也去找异性聊","friend"]]],
+["表白方式你选？",[["当面直说","hunter"],["写小作文","romantic"],["暗示，等他先说","waiter"],["开玩笑试探","tsundere"]]],
+["恋爱里你最怕？",[["被冷落","romantic"],["没自由","friend"],["吵架没台阶","tsundere"],["付出没回应","waiter"]]],
+["朋友说你恋爱时？",[["恋爱脑","romantic"],["判若两人","tsundere"],["还是老样子","friend"],["超会照顾人","gentle"]]],
+["分手后你会？",[["删干净，重新开始","hunter"],["偷偷看他动态","waiter"],["哭一场就好了","gentle"],["做回朋友","friend"]]]];
+const R={
+hunter:["🏹","主动猎手型","喜欢就追，从不内耗。你的恋爱信条是：机会是自己争取的。和你在一起，永远不用猜。"],
+waiter:["🌙","默默守护型","你把喜欢藏得很深，付出多、要求少。懂你的人，会发现你是最长情的那种。"],
+tsundere:["😤","傲娇嘴硬型","嘴上说随便，心里在乎得要命。你的爱藏在别扭里，越喜欢越装不在乎。"],
+friend:["🤝","兄弟恋人型","你把对象当最好的朋友，舒服自在不粘人。这样的感情，往往走得最远。"],
+gentle:["🧸","温柔治愈型","你天生会照顾人，情绪稳定，是恋爱里的安全感本身。和你在一起，像被阳光晒着。"],
+romantic:["💌","浪漫仪式型","你相信爱情需要仪式感，纪念日、惊喜、小作文一样不少。你的恋爱，像电影一样甜。"]};
+let i=0,score={};
+const app=document.getElementById('app');
+function home(){app.innerHTML=`<h1>你的恋爱人格？</h1><div class="sub">10道题 · 测测你的隐藏属性<br>测完发给闺蜜一起测</div><button class="start" onclick="start()">开始测试</button><div class="tip">趣味测试，结果仅供娱乐</div>`}
+function start(){i=0;score={};show()}
+function show(){if(i>=Q.length)return result();
+ const[q,opts]=Q[i];
+ app.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="q">${i+1}. ${q}</div>`+
+ opts.map(o=>`<button class="opt" onclick="pick('${o[1]}')">${o[0]}</button>`).join('')}
+function pick(k){score[k]=(score[k]||0)+1;i++;show()}
+function result(){const k=Object.entries(score).sort((a,b)=>b[1]-a[1])[0][0];const[e,t,d]=R[k];
+ app.innerHTML=`<div class="res"><div class="emoji">${e}</div><div class="type">${t}</div><div class="desc">${d}</div><button class="start" onclick="home()">再测一次</button><div class="tip">截图分享，看看朋友是什么人格</div></div>`}
+home();
+</script></body></html>
